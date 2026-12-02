@@ -15,69 +15,73 @@
 
         <form id="tip-form" class="flex flex-col sm:flex-row sm:gap-6">
 
-        <section class="sm:w-3/5">
+        <section class="sm:flex-3">
         <h1 class="text-brand-grey-500 font-semibold">Bill</h1>
 
         <div class="bg-brand-grey-50 p-2 rounded-lg flex items-center my-2">
-            <label for="bill" class="text-brand-grey-400 text-2xl">$ </label>
-            <input type="number" name="bill" id="bill" class="outline-none bg-transparent text-brand-green-900 font-bold text-2xl w-full text-right" placeholder="0">           
+            <label for="bill-input" class="text-brand-grey-400 text-2xl">$ </label>
+            <input type="number" name="bill-input" id="bill-input" class="outline-none bg-transparent text-brand-green-900 font-bold text-2xl w-full text-right" placeholder="0">           
         </div>
         
         <h2 class="text-brand-grey-500 font-semibold mt-4">Select Tip %</h2>
 
         <div class="my-6 grid grid-cols-2 grid-rows-4 gap-5 sm:grid-cols-3 sm:grid-rows-2">
 
-            <button type="button" class="cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">5%</button>
+            <button type="button" class="tip-btn cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">5%</button>
 
-            <button type="button" class="cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl   rounded-lg hover:text-brand-green-900 p-2">10%</button>
+            <button type="button" class="tip-btn cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl   rounded-lg hover:text-brand-green-900 p-2">10%</button>
 
-            <button type="button" class="cursor-pointer bg-brand-green-400 hover:bg-brand-grey-400 text-brand-green-900 font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">15%</button>
+            <button type="button" class="tip-btn cursor-pointer bg-brand-green-400 hover:bg-brand-grey-400 text-brand-green-900 font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">15%</button>
 
-            <button type="button" class="cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">25%</button>
+            <button type="button" class="tip-btn cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">25%</button>
 
-            <button type="button" class="cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">50%</button>
+            <button type="button" class="tip-btn cursor-pointer bg-brand-green-900 hover:bg-brand-grey-400 text-brand-white font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2">50%</button>
 
-            <input type="number" id="custom" class="cursor-pointer bg-brand-grey-200 text-brand-grey-400 font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2 text-center outline-none " placeholder="custom" min="0" step="1">
+            <input type="number" id="custom-tip" class="cursor-pointer bg-brand-grey-200 text-brand-grey-400 font-bold text-xl  rounded-lg hover:text-brand-green-900 p-2 text-center outline-none " placeholder="custom" min="0" step="any">
         </div>
         
         <h3 class="text-brand-grey-500 font-semibold mb-4">Number of People</h3>
 
          <div class="bg-brand-grey-50 p-2 rounded-lg flex items-center">
 
-            <label for="people" class="text-brand-grey-400 text-2xl">
+            <label for="people-input" class="text-brand-grey-400 text-2xl">
                 <img src="images/icon-person.svg" class="w-3.75 h-5" alt="Person icon"> 
             </label>
-            <input type="number" name="people" id="people" class="outline-none bg-transparent text-brand-green-900 font-bold text-2xl text-right w-full" placeholder="0">           
+            <input type="number" name="people" id="people-input" class="outline-none bg-transparent text-brand-green-900 font-bold text-2xl text-right w-full" placeholder="0">           
         </div>
-
+        <p id="error-message" class="text-red-500 font-semibold text-sm mt-2"></p>
         </section>
 
 
-        <section id="tip-calculator" class="bg-brand-green-900 rounded-lg p-5 sm:w-2/5 my-10 sm:my-0 flex flex-col justify-between">
+        <section id="tip-calculator" class="bg-brand-green-900 rounded-lg p-5 sm:flex-2 my-10 sm:my-0 flex flex-col justify-between">
 
-            <div class="tip-calc flex justify-between my-6">
+           <div class="tip-calc flex justify-between items-center my-6">
                 <div class="tip-perperson">
-                    <h4 class="text-brand-white font-semibold text-lg">Tip Amount</h4>
+                    <h4 for="tip-amount" class="text-brand-white font-semibold text-lg whitespace-nowrap">Tip amount</h4>
                     <p class="text-brand-grey-400 font-normal text-sm">/ person</p>
                 </div>
 
-                <div class="tip-amount">
-                    <h5 class="text-brand-green-400 font-bold text-4xl">$<span id="tip-amount"></span></h5>
+                <div class="tip-amount flex items-center">
+                    <span class="text-brand-green-400 font-bold text-4xl">$</span>
+                    <span id="tip-amount" class="text-brand-green-400 font-bold text-4xl">0.00</span>
                 </div>
             </div>
 
+            
             <div class="tip-calc flex justify-between my-6">
                 <div class="tip-perperson">
                     <h4 class="text-brand-white font-semibold text-lg">Total</h4>
                     <p class="text-brand-grey-400 font-normal text-sm">/ person</p>
                 </div>
 
-                <div class="tip-amount">
-                    <h5 class="text-brand-green-400 font-bold text-4xl">$<span id="total-amount"></span></h5>
+               
+                <div class="tip-amount flex items-center">
+                    <span class="text-brand-green-400 font-bold text-4xl">$</span>
+                    <span id="total-amount" class="text-brand-green-400 font-bold text-4xl">0.00</span>
                 </div>
             </div>
 
-            <button type="reset" class="submit-btn uppercase bg-brand-green-400 text-brand-green-900 p-3 w-full font-semibold rounded-lg cursor-pointer">Reset</button>
+            <button type="reset" id="reset-btn" class="uppercase bg-brand-green-400 text-brand-green-900 p-3 w-full font-semibold rounded-lg cursor-pointer">Reset</button>
         </section>
         </form>
     </main>
